@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Toiletten-Dokugenerator 🚽</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .box {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    input, button {
+      margin: 10px 0;
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #3498db;
+      color: white;
+      cursor: pointer;
+      border: none;
+    }
+    button:hover {
+      background: #2980b9;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Toiletten-Dokugenerator 🚽</h1>
+    <label for="pages">Seitenanzahl:</label><br>
+    <input type="number" id="pages" value="10" min="1"><br>
+    <button onclick="generateDoc()">Generieren & Download</button>
+  </div>
+
+  <script>
+    function generateDoc() {
+      const pages = parseInt(document.getElementById('pages').value);
+      const wordsPerPage = 300; // grob geschätzt
+      const totalWords = pages * wordsPerPage;
+
+      const texts = [
+        "Die Toilette ist ein Spiegel der Kulturgeschichte der Menschheit.",
+        "Schon die Römer hatten Latrinen, die mehr soziale Treffpunkte waren als Rückzugsorte.",
+        "Im Mittelalter war die Entsorgung von Fäkalien eine große Herausforderung.",
+        "Die moderne Wasserspülung revolutionierte das Hygieneverständnis.",
+        "Heute sind Toiletten High-Tech-Produkte mit Bidet, Heizung und Musik.",
+        "Auch in Literatur und Kunst spielt das stille Örtchen eine Rolle.",
+        "Die Zukunft der Toilette liegt in Nachhaltigkeit und Wasserrecycling."
+      ];
+
+      let content = "Toiletten-Dokument\n\n";
+      for (let i = 0; i < totalWords / 10; i++) {
+        const line = texts[i % texts.length] + " (Absatz " + (i+1) + ")";
+        content += line + "\n\n";
+      }
+
+      const blob = new Blob([content], { type: "text/plain" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = `toilette_${pages}_seiten.txt`;
+      link.click();
+    }
+  </script>
+</body>
+</html>
